@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "imageName": "brochure-2026.pdf",
+    "url": "/mock-files/brochure-2026.pdf",
+    "createdDate": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "imageName": "banner-main.jpg",
+    "url": "/mock-files/banner-main.jpg",
+    "createdDate": "2026-04-11T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "code": "EDU-DH",
+    "name": "Dai hoc",
+    "status": 1
+  },
+  {
+    "id": 2,
+    "code": "EDU-CD",
+    "name": "Cao dang",
+    "status": 1
+  },
+  {
+    "id": 3,
+    "code": "EDU-LT",
+    "name": "Lien thong",
+    "status": 1
+  }
+]

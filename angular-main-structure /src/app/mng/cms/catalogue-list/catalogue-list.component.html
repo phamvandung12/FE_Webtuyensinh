@@ -1,0 +1,94 @@
+<app-breadcrumb [breadcrumb]="breadcrumbObj" />
+<div nz-row nzGutter="16">
+  <div nz-col nzSpan="8">
+    <span class="text-1xl font-bold uppercase">{{ breadcrumbObj.heading }}</span>
+  </div>
+  <div nz-col nzSpan="16" class="text-right">
+    <nz-input-search class="w-full max-w-[240px] mr-5x1" (nzSearch)="loadCatalogues(true)"
+      nzAllowClear [nzEnterButton]="true">
+      <input type="text" nz-input placeholder="Tim catalogue" [(ngModel)]="searchValue"
+        (keyup.enter)="loadCatalogues(true)" />
+    </nz-input-search>
+    <button nz-button class="nz-btn-green" (click)="openModal(formModal)">
+      <i class="fa-solid fa-plus mr-5x1"></i> Them moi
+    </button>
+  </div>
+</div>
+<hr>
+
+<nz-table class="table-border table-cell-middle table-margin-bot" nzSize="middle"
+  nzShowPagination="false" [nzData]="catalogues" [nzScroll]="{x: '800px'}">
+  <thead>
+    <tr>
+      <th nzAlign="center" nzWidth="60px">#</th>
+      <th nzAlign="left" nzWidth="180px">Ma</th>
+      <th nzAlign="left" nzWidth="220px">Ten</th>
+      <th nzAlign="center" nzWidth="160px">He dao tao</th>
+      <th nzAlign="center" nzWidth="110px">Noi bat</th>
+      <th nzAlign="center" nzWidth="90px">Trang thai</th>
+      <th nzAlign="center" nzWidth="110px"><i class="fa-solid fa-cog"></i></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of catalogues; track item.code; let i = $index) {
+    <tr>
+      <td nzAlign="center">{{ i + 1 }}</td>
+      <td nzAlign="left">{{ item.code }}</td>
+      <td nzAlign="left">{{ item.name }}</td>
+      <td nzAlign="center">{{ item.educationType?.name || 'Chua gan' }}</td>
+      <td nzAlign="center">{{ item.selected ? 'Yes' : 'No' }}</td>
+      <td nzAlign="center">
+        <span class="status" [class.status-off]="item.status !== 1">{{ item.status === 1 ? 'ON' :
+          'OFF' }}</span>
+      </td>
+      <td nzAlign="center">
+        <button nz-button nzType="primary" nzSize="small" (click)="openModal(formModal, item)">
+          <i class="fa-solid fa-edit"></i>
+        </button>
+        <button nz-button nzType="default" nzSize="small" class="ml-5x1"
+          (click)="deleteCatalogue(item)">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+    }
+  </tbody>
+</nz-table>
+
+<ng-template #formModal>
+  <div class="form-grid">
+    <label>
+      Ma catalogue
+      <input nz-input placeholder="VD: CATALOG-DAI-HOC" [(ngModel)]="formModel.code" name="code" />
+    </label>
+    <label>
+      Ten catalogue
+      <input nz-input placeholder="Nhap ten" [(ngModel)]="formModel.name" name="name" />
+    </label>
+    <label>
+      He dao tao
+      <input nz-input placeholder="VD: Dai hoc" [(ngModel)]="formModel.educationTypeName"
+        name="educationTypeName" />
+    </label>
+    <div class="row-2">
+      <label>
+        Noi bat
+        <nz-select [(ngModel)]="formModel.selected" name="selected">
+          <nz-option [nzLabel]="'Yes'" [nzValue]="1"></nz-option>
+          <nz-option [nzLabel]="'No'" [nzValue]="0"></nz-option>
+        </nz-select>
+      </label>
+      <label>
+        Trang thai
+        <nz-select [(ngModel)]="formModel.status" name="status">
+          <nz-option [nzLabel]="'On'" [nzValue]="1"></nz-option>
+          <nz-option [nzLabel]="'Off'" [nzValue]="0"></nz-option>
+        </nz-select>
+      </label>
+    </div>
+  </div>
+  <div class="modal-actions">
+    <button nz-button nzType="default" (click)="closeModal()">Huy</button>
+    <button nz-button nzType="primary" (click)="saveCatalogue()">Luu</button>
+  </div>
+</ng-template>

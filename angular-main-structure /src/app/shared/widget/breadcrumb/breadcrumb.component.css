@@ -1,0 +1,10 @@
+nz-breadcrumb {
+  @apply font-normal tracking-[-0.5px] overflow-visible h-auto mb-3 block w-full;
+}
+::ng-deep .ant-breadcrumb-separator,
+nz-breadcrumb-item * {
+  @apply text-white !important;
+}
+::ng-deep .ant-breadcrumb {
+  @apply flex flex-wrap;
+}

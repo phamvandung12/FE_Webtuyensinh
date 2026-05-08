@@ -1,0 +1,79 @@
+<app-breadcrumb [breadcrumb]="breadcrumbObj" />
+<div nz-row nzGutter="16">
+  <div nz-col nzSpan="8">
+    <span class="text-1xl font-bold uppercase">{{ breadcrumbObj.heading }}</span>
+  </div>
+  <div nz-col nzSpan="16" class="text-right">
+    <nz-input-search class="w-full max-w-[240px] mr-5x1" (nzSearch)="loadLinks(true)" nzAllowClear
+      [nzEnterButton]="true">
+      <input type="text" nz-input placeholder="Tim lien ket" [(ngModel)]="searchValue"
+        (keyup.enter)="loadLinks(true)" />
+    </nz-input-search>
+    <button nz-button class="nz-btn-green" (click)="openModal(formModal)">
+      <i class="fa-solid fa-plus mr-5x1"></i> Them moi
+    </button>
+  </div>
+</div>
+<hr>
+
+<nz-table class="table-border table-cell-middle table-margin-bot" nzSize="middle"
+  nzShowPagination="false" [nzData]="links" [nzScroll]="{x: '900px'}">
+  <thead>
+    <tr>
+      <th nzAlign="center" nzWidth="60px">#</th>
+      <th nzAlign="left" nzWidth="220px">Facebook</th>
+      <th nzAlign="left" nzWidth="220px">YouTube</th>
+      <th nzAlign="left" nzWidth="220px">Google+</th>
+      <th nzAlign="left" nzWidth="220px">Video gioi thieu</th>
+      <th nzAlign="center" nzWidth="110px"><i class="fa-solid fa-cog"></i></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of links; track item.id; let i = $index) {
+    <tr>
+      <td nzAlign="center">{{ i + 1 }}</td>
+      <td nzAlign="left">{{ item.facebook }}</td>
+      <td nzAlign="left">{{ item.youtube }}</td>
+      <td nzAlign="left">{{ item.googlePlus }}</td>
+      <td nzAlign="left">{{ item.introductionYoutube }}</td>
+      <td nzAlign="center">
+        <button nz-button nzType="primary" nzSize="small" (click)="openModal(formModal, item)">
+          <i class="fa-solid fa-edit"></i>
+        </button>
+        <button nz-button nzType="default" nzSize="small" class="ml-5x1" (click)="deleteLink(item)">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+    }
+  </tbody>
+</nz-table>
+
+<ng-template #formModal>
+  <div class="form-grid">
+    <label>
+      Facebook
+      <input nz-input placeholder="https://facebook.com/..." [(ngModel)]="formModel.facebook"
+        name="facebook" />
+    </label>
+    <label>
+      YouTube
+      <input nz-input placeholder="https://youtube.com/..." [(ngModel)]="formModel.youtube"
+        name="youtube" />
+    </label>
+    <label>
+      Google+
+      <input nz-input placeholder="https://plus.google.com/..." [(ngModel)]="formModel.googlePlus"
+        name="googlePlus" />
+    </label>
+    <label>
+      Video gioi thieu
+      <input nz-input placeholder="https://youtu.be/..." [(ngModel)]="formModel.introductionYoutube"
+        name="intro" />
+    </label>
+  </div>
+  <div class="modal-actions">
+    <button nz-button nzType="default" (click)="closeModal()">Huy</button>
+    <button nz-button nzType="primary" (click)="saveLink()">Luu</button>
+  </div>
+</ng-template>

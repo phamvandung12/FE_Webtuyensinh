@@ -1,0 +1,134 @@
+<div class="home-shell">
+  <section class="hero">
+    <div class="carousel-container">
+      <button class="custom-nav-btn prev" (click)="onPre()">
+        <i class="mdi mdi-chevron-left"></i>
+      </button>
+
+      @if (banners$ | async; as banners) {
+      <nz-carousel #myCarousel nzAutoPlay [nzArrows]="false" class="hero-carousel">
+        @for (banner of banners; track banner.id) {
+        <div nz-carousel-content>
+          <div class="banner-card">
+            <img class="banner-image" [attr.src]="banner.imageLink" [attr.alt]="banner.title">
+            <div class="banner-overlay">
+              <div class="banner-title">{{ banner.title }}</div>
+            </div>
+          </div>
+        </div>
+        }
+      </nz-carousel>
+      }
+
+      <button class="custom-nav-btn next" (click)="onNext()">
+        <i class="mdi mdi-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <section class="quick-links">
+    <a class="quick-link quick-link--pink line-1" href="#">
+      <i class="mdi mdi-hand-pointing-right"></i>
+      XÉT TUYỂN CHƯƠNG TRÌNH LIÊN KẾT ĐÀO TẠO QUỐC TẾ
+    </a>
+
+    <a class="quick-link quick-link--green line-2" href="#">
+      <i class="mdi mdi-hand-pointing-right"></i>
+      DANH SÁCH TƯ VẤN VIÊN CHUYÊN NGÀNH PHỤC VỤ TUYỂN SINH
+    </a>
+
+    <a class="quick-link quick-link--purple line-3" href="#">
+      <i class="mdi mdi-hand-pointing-right"></i>
+      THAM QUAN TRỰC TUYẾN KHUÔN VIÊN TRƯỜNG ĐH CÔNG NGHỆ KỸ THUẬT
+    </a>
+  </section>
+
+  @if (catalogues$ | async; as catalogues) {
+  <section class="programs">
+    @for (catalogue of catalogues; track catalogue.code; let i = $index) {
+    <a class="program-card" [ngClass]="getProgramClass(i)" href="#">
+      <span class="program-text">{{ catalogue.name }}</span>
+    </a>
+    }
+  </section>
+  }
+
+  <div class="main-content-container">
+    <div class="main-layout-flex">
+
+      <div class="left-content-area">
+
+        <section class="news-feature-column">
+          <div class="news-head">
+            <span>THÔNG BÁO MỚI</span>
+          </div>
+
+          @if (articles$ | async; as articles) {
+          <div class="feature-article-wrapper">
+            <div class="news-feature-layout">
+              <div class="feature-image-container">
+                <img class="news-image-large" [attr.src]="articles[0]?.imageLink"
+                  [attr.alt]="articles[0]?.title">
+              </div>
+              <div class="news-content-detail">
+                <a class="news-title-large" href="#">{{ articles[0]?.title }}</a>
+                <div class="news-meta-info">
+                  <span><i class="fa fa-clock-o"></i> {{ articles[0]?.createdDate | date:'HH:mm |
+                    dd-MM-yyyy' }}</span>
+                  <span><i class="fa fa-eye"></i> {{ articles[0]?.views }} lượt xem</span>
+                </div>
+                <p class="news-desc-text">{{ articles[0]?.description }}</p>
+                <a class="news-more-link" href="#"><i class="fa fa-chevron-circle-right"></i> Xem
+                  chi tiết</a>
+              </div>
+            </div>
+          </div>
+          }
+        </section>
+
+        <section class="sub-news-list-column mt-20">
+          @if (articles$ | async; as articles) {
+          <ul class="news-list-sub-items">
+            @for (article of (articles | slice:1:6); track article.id) {
+            <li class="news-item-sub-row">
+              <span class="date-badge-box">{{ article.createdDate | date:'dd-MM-yyyy' }}</span>
+              <a class="sub-article-link" href="#">{{ article.title }}</a>
+              <span class="news-new-label">NEW</span>
+            </li>
+            }
+          </ul>
+          }
+        </section>
+      </div>
+
+      <aside class="right-sidebar-area">
+
+        <div class="info-menu-blue-box">
+          <a href="#">Thông Tin Tuyển Sinh</a>
+          <a href="#">Các Chương Trình Đào Tạo</a>
+          <a href="#">Các Ngành Kiểm Định AUN</a>
+          <a href="#">Môi Trường Học Tập</a>
+          <a href="#">Đăng Ký Xét Tuyển, Tuyển Thẳng</a>
+          <a href="#">Kết Quả Tuyển Sinh</a>
+          <a href="#">Thủ Tục Nhập Học</a>
+          <a href="#">Tư Vấn Hướng Nghiệp</a>
+          <a href="#">Hỏi - Đáp</a>
+          <a href="#">Liên Hệ</a>
+        </div>
+
+        <div class="video-column mt-20">
+          <div class="video-player-wrapper">
+            @if (videoEmbedUrl$ | async; as videoUrl) {
+            <iframe [attr.src]="videoUrl" title="YouTube video player" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+            }
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+</div>

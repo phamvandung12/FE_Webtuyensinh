@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "code": "CAT-THONGBAO",
+    "name": "Thong bao",
+    "creator": "admin",
+    "selected": true,
+    "status": 1,
+    "createdDate": "2026-01-01T00:00:00.000Z",
+    "updatedDate": "2026-04-10T00:00:00.000Z",
+    "catalogue": {
+      "id": 1,
+      "code": "CATALOG-DAI-HOC",
+      "name": "Dai hoc chinh quy"
+    }
+  },
+  {
+    "id": 2,
+    "code": "CAT-HUONGDAN",
+    "name": "Huong dan",
+    "creator": "editor",
+    "selected": true,
+    "status": 1,
+    "createdDate": "2026-01-03T00:00:00.000Z",
+    "updatedDate": "2026-04-11T00:00:00.000Z",
+    "catalogue": {
+      "id": 1,
+      "code": "CATALOG-DAI-HOC",
+      "name": "Dai hoc chinh quy"
+    }
+  },
+  {
+    "id": 3,
+    "code": "CAT-HOCBONG",
+    "name": "Hoc bong",
+    "creator": "admin",
+    "selected": false,
+    "status": 1,
+    "createdDate": "2026-01-05T00:00:00.000Z",
+    "updatedDate": "2026-04-12T00:00:00.000Z",
+    "catalogue": {
+      "id": 1,
+      "code": "CATALOG-DAI-HOC",
+      "name": "Dai hoc chinh quy"
+    }
+  }
+]

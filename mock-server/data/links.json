@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "facebook": "https://facebook.com/hcmute",
+    "youtube": "https://youtube.com/@hcmute",
+    "googlePlus": "https://plus.google.com/hcmute",
+    "introductionYoutube": "https://youtu.be/intro-hcmute-1",
+    "createdDate": "2026-01-01T00:00:00.000Z",
+    "updatedDate": "2026-04-01T00:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "facebook": "https://facebook.com/hcmute.admission",
+    "youtube": "https://youtube.com/@hcmuteadmission",
+    "googlePlus": "https://plus.google.com/hcmute-admission",
+    "introductionYoutube": "https://youtu.be/intro-hcmute-2",
+    "createdDate": "2026-02-01T00:00:00.000Z",
+    "updatedDate": "2026-04-02T00:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "facebook": "https://facebook.com/hcmute.student",
+    "youtube": "https://youtube.com/@hcmutestudent",
+    "googlePlus": "https://plus.google.com/hcmute-student",
+    "introductionYoutube": "https://youtu.be/intro-hcmute-3",
+    "createdDate": "2026-03-01T00:00:00.000Z",
+    "updatedDate": "2026-04-03T00:00:00.000Z"
+  }
+]

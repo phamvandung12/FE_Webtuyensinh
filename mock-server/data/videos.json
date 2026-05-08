@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "Gioi thieu khoa CNTT",
+    "link": "https://youtu.be/cntt-intro",
+    "priority": 1,
+    "status": 1,
+    "creator": "media",
+    "createdDate": "2026-02-01T00:00:00.000Z",
+    "updatedDate": "2026-04-01T00:00:00.000Z",
+    "category": {
+      "id": 2,
+      "code": "CAT-HUONGDAN",
+      "name": "Huong dan"
+    }
+  },
+  {
+    "id": 2,
+    "title": "Review co so vat chat",
+    "link": "https://youtu.be/campus-tour",
+    "priority": 2,
+    "status": 1,
+    "creator": "media",
+    "createdDate": "2026-02-15T00:00:00.000Z",
+    "updatedDate": "2026-04-02T00:00:00.000Z",
+    "category": {
+      "id": 4,
+      "code": "CAT-SUKIEN",
+      "name": "Su kien"
+    }
+  },
+  {
+    "id": 3,
+    "title": "Huong dan nop ho so online",
+    "link": "https://youtu.be/online-application",
+    "priority": 3,
+    "status": 1,
+    "creator": "support",
+    "createdDate": "2026-03-01T00:00:00.000Z",
+    "updatedDate": "2026-04-03T00:00:00.000Z",
+    "category": {
+      "id": 2,
+      "code": "CAT-HUONGDAN",
+      "name": "Huong dan"
+    }
+  }
+]

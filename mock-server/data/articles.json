@@ -1,0 +1,108 @@
+[
+  {
+    "id": 1,
+    "code": "TS-NEWS-2026-001",
+    "title": "Thong bao xet tuyen dot 1 nam 2026",
+    "description": "Cap nhat lich trinh xet tuyen va moc thoi gian quan trong.",
+    "articleContent": "Noi dung chi tiet ve quy trinh nop ho so online va tra cuu ket qua.",
+    "imageLink": "https://picsum.photos/seed/article-1/1200/630",
+    "keyWord": "xet tuyen,dot 1,2026",
+    "priority": 2,
+    "status": 1,
+    "views": 4532,
+    "creator": "admin",
+    "createdDate": "2026-03-10T08:00:00.000Z",
+    "updatedDate": "2026-05-05T03:49:58.595Z",
+    "updateHistory": "Cap nhat lich he thong",
+    "category": {
+      "code": "CAT-THONGBAO",
+      "name": "Thong bao"
+    }
+  },
+  {
+    "id": 2,
+    "code": "TS-GUIDE-2026-002",
+    "title": "Huong dan dang ky nguyen vong truc tuyen",
+    "description": "5 buoc dang ky nguyen vong tren cong thong tin tuyen sinh.",
+    "articleContent": "Sinh vien dang nhap, cap nhat thong tin, chon nganh va xac nhan nguyen vong.",
+    "imageLink": "https://picsum.photos/seed/article-2/1200/630",
+    "keyWord": "nguyen vong,dang ky,huong dan",
+    "priority": 1,
+    "status": 1,
+    "views": 2890,
+    "creator": "editor",
+    "createdDate": "2026-02-21T03:00:00.000Z",
+    "updatedDate": "2026-05-05T03:50:07.817Z",
+    "updateHistory": "Bo sung anh minh hoa",
+    "category": {
+      "code": "CAT-HUONGDAN",
+      "name": "Huong dan"
+    }
+  },
+  {
+    "id": 3,
+    "code": "TS-SCHOLARSHIP-2026-003",
+    "title": "Hoc bong dau vao danh cho tan sinh vien",
+    "description": "Chinh sach hoc bong 30% - 100% hoc phi.",
+    "articleContent": "Dieu kien xet hoc bong dua tren diem hoc ba, diem thi va thanh tich ngoai khoa.",
+    "imageLink": "https://picsum.photos/seed/article-3/1200/630",
+    "keyWord": "hoc bong,tan sinh vien",
+    "priority": 3,
+    "status": 1,
+    "views": 1987,
+    "creator": "admin",
+    "createdDate": "2026-01-16T07:30:00.000Z",
+    "updatedDate": "2026-04-01T15:00:00.000Z",
+    "updateHistory": "Cap nhat so luong suat hoc bong",
+    "category": {
+      "id": 3,
+      "code": "CAT-HOCBONG",
+      "name": "Hoc bong",
+      "status": 1
+    }
+  },
+  {
+    "id": 4,
+    "code": "TS-FAQ-2026-004",
+    "title": "Cac cau hoi thuong gap khi nhap hoc",
+    "description": "Tong hop FAQ ve hoc phi, ky tuc xa, va thu tuc nhap hoc.",
+    "articleContent": "Danh sach cau hoi thuong gap va huong dan lien he bo phan ho tro.",
+    "imageLink": "https://picsum.photos/seed/article-4/1200/630",
+    "keyWord": "faq,nhap hoc,ho tro",
+    "priority": 4,
+    "status": 1,
+    "views": 1450,
+    "creator": "support",
+    "createdDate": "2026-04-05T02:00:00.000Z",
+    "updatedDate": "2026-04-20T12:00:00.000Z",
+    "updateHistory": "Cap nhat hotline",
+    "category": {
+      "id": 1,
+      "code": "CAT-THONGBAO",
+      "name": "Thong bao",
+      "status": 1
+    }
+  },
+  {
+    "id": 5,
+    "code": "TS-OPEN-DAY-2026-005",
+    "title": "Su kien Open Day tu van tuyen sinh",
+    "description": "Thong tin chuong trinh tham quan co so va tu van nganh hoc.",
+    "articleContent": "Su kien dien ra tai khu A, gom gian hang khoa vien va khu tra cuu diem.",
+    "imageLink": "https://picsum.photos/seed/article-5/1200/630",
+    "keyWord": "open day,tu van",
+    "priority": 2,
+    "status": 1,
+    "views": 3321,
+    "creator": "media",
+    "createdDate": "2026-03-28T09:15:00.000Z",
+    "updatedDate": "2026-04-22T04:30:00.000Z",
+    "updateHistory": "Them lich workshop",
+    "category": {
+      "id": 4,
+      "code": "CAT-SUKIEN",
+      "name": "Su kien",
+      "status": 1
+    }
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "admin123",
+    "fullName": "System Administrator",
+    "status": 1,
+    "educationTypes": [
+      "EDU-DH",
+      "EDU-CD",
+      "EDU-LT"
+    ],
+    "createdDate": "2025-01-01T00:00:00.000Z",
+    "updatedDate": "2026-04-01T00:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "username": "editor",
+    "password": "editor123",
+    "fullName": "Content Editor",
+    "status": 1,
+    "educationTypes": [
+      "EDU-DH"
+    ],
+    "createdDate": "2025-06-01T00:00:00.000Z",
+    "updatedDate": "2026-03-20T00:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "username": "support",
+    "password": "support123",
+    "fullName": "Admission Support",
+    "status": 1,
+    "educationTypes": [
+      "EDU-DH",
+      "EDU-CD"
+    ],
+    "createdDate": "2025-09-01T00:00:00.000Z",
+    "updatedDate": "2026-03-21T00:00:00.000Z"
+  }
+]

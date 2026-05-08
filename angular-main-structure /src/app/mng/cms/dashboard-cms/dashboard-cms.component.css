@@ -1,0 +1,68 @@
+:host {
+  display: block;
+}
+
+.cms-shell {
+  display: block;
+}
+
+.cms-empty {
+  background: #ffffff;
+  border: 1px solid #e4ebf2;
+  border-radius: 12px;
+  padding: 20px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+.cms-empty-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #163752;
+  margin-bottom: 6px;
+}
+
+.cms-empty-sub {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.cms-empty-list {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.cms-empty-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e4ebf2;
+  background: #f8fbff;
+  text-decoration: none;
+  color: #163752;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cms-empty-item:hover {
+  background: #eef6ff;
+  border-color: #cfe3ff;
+}
+
+.cms-empty-name {
+  flex: 1;
+  text-align: left;
+}
+
+.cms-empty-count {
+  background: #e7f1ff;
+  color: #1d4ed8;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}

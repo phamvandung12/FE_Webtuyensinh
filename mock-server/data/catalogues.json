@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "code": "CATALOG-DAI-HOC",
+    "name": "Dai hoc chinh quy",
+    "educationType": {
+      "code": "EDU-DH",
+      "name": "Dai hoc"
+    },
+    "selected": true,
+    "status": 1,
+    "createdDate": "2025-12-01T00:00:00.000Z",
+    "updatedDate": "2026-05-06T16:13:56.553Z"
+  },
+  {
+    "id": 2,
+    "code": "CATALOG-CAO-DANG",
+    "name": "Cao dang",
+    "educationType": {
+      "id": 2,
+      "code": "EDU-CD",
+      "name": "Cao dang"
+    },
+    "selected": false,
+    "status": 1,
+    "createdDate": "2025-12-05T00:00:00.000Z",
+    "updatedDate": "2026-03-10T00:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "code": "CATALOG-LIEN-THONG",
+    "name": "Lien thong",
+    "educationType": {
+      "id": 3,
+      "code": "EDU-LT",
+      "name": "Lien thong"
+    },
+    "selected": false,
+    "status": 1,
+    "createdDate": "2025-12-10T00:00:00.000Z",
+    "updatedDate": "2026-03-15T00:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "code": "CATALOG-SAU-DAI-HOC",
+    "name": "Sau dai hoc",
+    "educationType": {
+      "id": 4,
+      "code": "EDU-SDH",
+      "name": "Sau dai hoc"
+    },
+    "selected": false,
+    "status": 1,
+    "createdDate": "2025-12-20T00:00:00.000Z",
+    "updatedDate": "2026-03-18T00:00:00.000Z"
+  }
+]

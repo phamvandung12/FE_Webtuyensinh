@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "Tuyen sinh 2026",
+    "imageLink": "https://picsum.photos/seed/banner-1/1600/500",
+    "link": "/tin-tuyen-sinh-2026",
+    "priority": 1,
+    "status": 1,
+    "createdDate": "2026-03-01T00:00:00.000Z",
+    "updatedDate": "2026-04-20T00:00:00.000Z",
+    "article": {
+      "id": 1,
+      "code": "TS-NEWS-2026-001",
+      "title": "Thong bao xet tuyen dot 1 nam 2026"
+    }
+  },
+  {
+    "id": 2,
+    "title": "Hoc bong tan sinh vien",
+    "imageLink": "https://picsum.photos/seed/banner-2/1600/500",
+    "link": "/hoc-bong-dau-vao",
+    "priority": 2,
+    "status": 1,
+    "createdDate": "2026-03-05T00:00:00.000Z",
+    "updatedDate": "2026-04-17T00:00:00.000Z",
+    "article": {
+      "id": 3,
+      "code": "TS-SCHOLARSHIP-2026-003",
+      "title": "Hoc bong dau vao"
+    }
+  },
+  {
+    "id": 3,
+    "title": "Open Day 2026",
+    "imageLink": "https://picsum.photos/seed/banner-3/1600/500",
+    "link": "/open-day-2026",
+    "priority": 3,
+    "status": 1,
+    "createdDate": "2026-03-12T00:00:00.000Z",
+    "updatedDate": "2026-04-22T00:00:00.000Z",
+    "article": {
+      "id": 5,
+      "code": "TS-OPEN-DAY-2026-005",
+      "title": "Open Day tu van"
+    }
+  },
+  {
+    "id": 4,
+    "title": "Huong dan dang ky",
+    "imageLink": "https://picsum.photos/seed/banner-4/1600/500",
+    "link": "/huong-dan-dang-ky-nguyen-vong",
+    "priority": 4,
+    "status": 1,
+    "createdDate": "2026-02-25T00:00:00.000Z",
+    "updatedDate": "2026-04-10T00:00:00.000Z",
+    "article": {
+      "id": 2,
+      "code": "TS-GUIDE-2026-002",
+      "title": "Huong dan dang ky"
+    }
+  }
+]

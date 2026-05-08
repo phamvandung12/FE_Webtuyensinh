@@ -1,0 +1,46 @@
+.logo {
+  @apply h-16 [background:#ffffff33] p-4;
+  @apply bg-primary;
+}
+.logo-img {
+  @apply h-5 mr-5x1 -mt-5x1;
+}
+.logo-text-font {
+  @apply text-2xl;
+}
+.logo-front {
+  @apply h-[200px];
+}
+
+::ng-deep .ant-layout-sider-zero-width-trigger {
+  @apply h-16 leading-[64px] top-0;
+  @apply bg-transparent text-white !important;
+}
+
+.avatar-user {
+  @apply mb-5x2;
+}
+
+.avatar-img {
+  @apply w-[86px] h-[86px] mt-5x4 mb-5x2 rounded-full border-solid border-2 border-white;
+}
+
+.avatar-name {
+  @apply text-1xs font-bold uppercase;
+}
+
+.menu-alone,
+.sub-menu ::ng-deep .ant-menu-submenu-title {
+  @apply text-[13px] font-medium tracking-normal h-11 leading-[38px];
+  @apply px-4 mx-3 my-1 rounded-md bg-transparent !important;
+  @apply transition-all duration-200 text-black/80;
+}
+
+
+.sub-menu ::ng-deep .ant-menu-sub li {
+  @apply text-[12.5px] h-10 leading-[40px] m-0 pl-12 !important;
+  @apply text-black/70 hover:text-black !important;
+}
+::ng-deep .ant-menu-submenu-title .ant-menu-submenu-arrow {
+  @apply right-2.5;
+}

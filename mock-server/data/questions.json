@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "fullName": "Nguyen Van A",
+    "email": "a.nguyen@example.com",
+    "phone": "0901000001",
+    "address": "Thu Duc, TP.HCM",
+    "school": "THPT Le Quy Don",
+    "field": "Cong nghe thong tin",
+    "subject": "Dang ky xet hoc ba",
+    "object": "Hoc sinh lop 12",
+    "questionContent": "Em can nop ban scan hoc ba o dau?",
+    "answer": "Ban nop truc tiep tren cong thong tin tuyen sinh.",
+    "captcha": "AB12",
+    "status": 1,
+    "createdDate": "2026-04-01T00:00:00.000Z",
+    "updatedDate": "2026-04-01T00:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "fullName": "Tran Thi B",
+    "email": "b.tran@example.com",
+    "phone": "0901000002",
+    "address": "Bien Hoa, Dong Nai",
+    "school": "THPT Tran Phu",
+    "field": "Ke toan",
+    "subject": "Hoc phi",
+    "object": "Phu huynh",
+    "questionContent": "Hoc phi nganh Ke toan nam dau la bao nhieu?",
+    "answer": "Hoc phi du kien 17-19 trieu/nam, cap nhat theo thong bao.",
+    "captcha": "CD34",
+    "status": 1,
+    "createdDate": "2026-04-03T00:00:00.000Z",
+    "updatedDate": "2026-04-04T00:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "fullName": "Le Van C",
+    "email": "c.le@example.com",
+    "phone": "0901000003",
+    "address": "Can Tho",
+    "school": "THPT Chau Van Liem",
+    "field": "Co khi",
+    "subject": "Ky tuc xa",
+    "object": "Hoc sinh lop 12",
+    "questionContent": "Truong co ho tro ky tuc xa cho tan sinh vien khong?",
+    "answer": "Co, uu tien tan sinh vien o xa va hoan canh kho khan.",
+    "captcha": "EF56",
+    "status": 1,
+    "createdDate": "2026-04-05T00:00:00.000Z",
+    "updatedDate": "2026-04-05T00:00:00.000Z"
+  }
+]
