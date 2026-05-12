@@ -5,8 +5,8 @@ import { SystemConstant } from '@constants/system.constant';
 import { UrlConstant } from '@constants/url.constant';
 import langDataEn from '@languages/en.json';
 import langDataVi from '@languages/vi.json';
+import { academicRanksMngMenu } from '@mng/academic-ranks/academic-ranks.menu';
 import { cauHinhMngMenu } from '@mng/cau-hinh/cau-hinh.menu';
-import { cmsMngMenu } from '@mng/cms/cms.menu';
 import { danhMucMngMenu } from '@mng/danh-muc/danh-muc.menu';
 import { taiKhoanMngMenu } from '@mng/tai-khoan/tai-khoan.menu';
 import { ISiderMenu } from '@models/common/sider-menu.model';
@@ -62,7 +62,7 @@ export class ManagementSidebarComponent implements OnInit {
         routerLink: UrlConstant.ROUTE.MANAGEMENT.DASHBOARD,
         listChild: [],
       },
-      ...cmsMngMenu,
+      ...academicRanksMngMenu,
       ...danhMucMngMenu,
       ...cauHinhMngMenu,
       ...taiKhoanMngMenu,

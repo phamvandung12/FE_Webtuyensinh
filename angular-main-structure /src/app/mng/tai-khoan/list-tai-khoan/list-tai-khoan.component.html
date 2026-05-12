@@ -1,0 +1,103 @@
+<app-breadcrumb [breadcrumb]="breadcrumbObj" />
+
+<div nz-row nzGutter="16" class="mb-20">
+  <div nz-col nzSpan="8">
+    <span class="text-1xl font-bold uppercase">{{breadcrumbObj.heading}}</span>
+  </div>
+  <div nz-col nzSpan="16" class="text-right">
+    <nz-input-search class="w-full max-w-[200px] mr-5x1" (nzSearch)="loadAccounts(true)"
+      nzAllowClear [nzEnterButton]="true">
+      <input type="text" nz-input placeholder="Tìm kiếm username, email, tên..."
+        [(ngModel)]="searchValue" (keyup.enter)="loadAccounts(true)" />
+    </nz-input-search>
+    <button nz-button class="nz-btn-green" (click)="openModal(formModal)">
+      <i class="fa-solid fa-plus mr-5x1"></i>Thêm mới</button>
+  </div>
+</div>
+
+<div class="table-container">
+  <nz-table class="table-border table-cell-middle" nzSize="middle" nzShowPagination="false"
+    [nzData]="accounts" [nzScroll]="{x: '800px'}" [nzLoading]="loading">
+    <thead>
+      <tr>
+        <th nzAlign="center" nzWidth="50px">STT</th>
+        <th nzAlign="center" nzWidth="120px">Username</th>
+        <th nzAlign="center" nzWidth="150px">Email</th>
+        <th nzAlign="center" nzWidth="130px">Tên đầy đủ</th>
+        <th nzAlign="center" nzWidth="100px">Roles</th>
+        <th nzAlign="center" nzWidth="80px">Trạng thái</th>
+        <th nzAlign="center" nzWidth="100px"><i class="fa-solid fa-cog"></i></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (account of accounts; track account.id; let i = $index) {
+      <tr>
+        <td nzAlign="center">{{ i + 1 }}</td>
+        <td nzAlign="center">
+          <code class="text-blue-600">{{ account.username }}</code>
+        </td>
+        <td nzAlign="center">{{ account.email }}</td>
+        <td nzAlign="center">{{ account.fullName }}</td>
+        <td nzAlign="center">
+          @for (role of account.roles; track role) {
+          <nz-tag [nzColor]="'blue'">{{ role }}</nz-tag>
+          }
+        </td>
+        <td nzAlign="center">
+          @if (account.status === 1) {
+          <nz-badge nzStatus="success" nzText="Hoạt động" />
+          } @else {
+          <nz-badge nzStatus="default" nzText="Không hoạt động" />
+          }
+        </td>
+        <td nzAlign="center">
+          <button nz-button nzType="primary" nzSize="small" class="mr-5x1"
+            (click)="openModal(formModal, account)">
+            <i class="fa-solid fa-edit"></i>
+          </button>
+          <button nz-button nzDanger nzSize="small" (click)="deleteAccount(account)">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </nz-table>
+</div>
+
+<!-- Modal form -->
+<ng-template #formModal>
+  <form class="modal-form">
+    <div nz-row nzGutter="16">
+      <div nz-col nzSpan="24">
+        <label class="block font-bold mb-2">Username <span class="text-red-600">*</span></label>
+        <input type="text" nz-input placeholder="Username" [(ngModel)]="formModel.username"
+          name="username" [disabled]="!!editingAccount" />
+      </div>
+    </div>
+
+    <div nz-row nzGutter="16" class="mt-10">
+      <div nz-col nzSpan="24">
+        <label class="block font-bold mb-2">Email <span class="text-red-600">*</span></label>
+        <input type="email" nz-input placeholder="Email" [(ngModel)]="formModel.email"
+          name="email" />
+      </div>
+    </div>
+
+    <div nz-row nzGutter="16" class="mt-10">
+      <div nz-col nzSpan="24">
+        <label class="block font-bold mb-2">Tên đầy đủ <span class="text-red-600">*</span></label>
+        <input type="text" nz-input placeholder="Tên đầy đủ" [(ngModel)]="formModel.fullName"
+          name="fullName" />
+      </div>
+    </div>
+
+    <div nz-row nzGutter="16" class="mt-20">
+      <div nz-col nzSpan="24">
+        <button type="button" nz-button nzType="primary" class="w-full" (click)="saveAccount()">
+          {{ editingAccount ? 'Cập nhật' : 'Tạo mới' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</ng-template>

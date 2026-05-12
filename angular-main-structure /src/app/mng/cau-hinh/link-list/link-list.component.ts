@@ -60,8 +60,8 @@ export class LinkListComponent implements OnInit {
     heading: 'Lien ket nhanh',
     listBreadcrumb: [
       {
-        title: 'CMS tuyen sinh',
-        link: UrlConstant.ROUTE.MANAGEMENT.CMS,
+        title: 'Cấu hình',
+        link: UrlConstant.ROUTE.MANAGEMENT.CAU_HINH,
       },
     ],
   });

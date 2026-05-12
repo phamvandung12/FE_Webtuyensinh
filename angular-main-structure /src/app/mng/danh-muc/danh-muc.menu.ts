@@ -1,4 +1,5 @@
 import { SystemConstant } from '@constants/system.constant';
+import { UrlConstant } from '@constants/url.constant';
 import { ISiderMenu } from '@models/common/sider-menu.model';
 
 export const danhMucMngMenu: ISiderMenu[] = [
@@ -8,6 +9,30 @@ export const danhMucMngMenu: ISiderMenu[] = [
     title: 'Danh mục',
     routerLink: '',
     listChild: [
+      {
+        icon: 'file-text',
+        title: 'Bài viết',
+        routerLink: UrlConstant.ROUTE.MANAGEMENT.ARTICLES,
+        roles: [SystemConstant.MNG_ROLE.ADMIN],
+      },
+      {
+        icon: 'appstore',
+        title: 'Chuyên mục',
+        routerLink: UrlConstant.ROUTE.MANAGEMENT.CATEGORIES,
+        roles: [SystemConstant.MNG_ROLE.ADMIN],
+      },
+      {
+        icon: 'video-camera',
+        title: 'Video',
+        routerLink: UrlConstant.ROUTE.MANAGEMENT.VIDEOS,
+        roles: [SystemConstant.MNG_ROLE.ADMIN],
+      },
+      {
+        icon: 'book',
+        title: 'Catalogue',
+        routerLink: UrlConstant.ROUTE.MANAGEMENT.CATALOGUES,
+        roles: [SystemConstant.MNG_ROLE.ADMIN],
+      },
       //{
       //   icon: 'fa-solid fa-circle',
       //   title: 'Bậc đào tạo',

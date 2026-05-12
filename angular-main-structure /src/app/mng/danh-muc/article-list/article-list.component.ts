@@ -7,9 +7,11 @@ import { BreadCrumb } from '@widget/breadcrumb/breadcrumb.model';
 import { BreadcrumbComponent } from '@widget/breadcrumb/breadcumb.component';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzGridModule } from 'ng-zorro-antd/grid';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
 import { NzSelectModule } from 'ng-zorro-antd/select';
+import { NzSwitchModule } from 'ng-zorro-antd/switch';
 import { NzTableModule } from 'ng-zorro-antd/table';
 
 type ApiResponse<T> = {
@@ -26,12 +28,17 @@ type Category = {
   status: number;
 };
 
-type Video = {
+type Article = {
   id?: number;
+  code: string;
   title: string;
-  link: string;
-  priority: number;
+  description: string;
+  articleContent?: string;
+  imageLink: string;
+  keyWord?: string;
+  priority?: number;
   status: number;
+  views?: number;
   createdDate?: string;
   updatedDate?: string;
   category?: {
@@ -40,16 +47,18 @@ type Video = {
   };
 };
 
-type VideoForm = {
+type ArticleForm = {
+  code: string;
   title: string;
-  link: string;
-  priority: number;
-  status: number;
+  description: string;
+  imageLink: string;
   categoryCode: string;
+  status: number;
+  priority: number;
 };
 
 @Component({
-  selector: 'app-video-list',
+  selector: 'app-article-list',
   imports: [
     CommonModule,
     FormsModule,
@@ -59,36 +68,38 @@ type VideoForm = {
     NzButtonModule,
     NzModalModule,
     NzSelectModule,
+    NzSwitchModule,
+    NzIconModule,
     BreadcrumbComponent,
   ],
-  templateUrl: './video-list.component.html',
-  styleUrl: './video-list.component.css',
+  templateUrl: './article-list.component.html',
+  styleUrl: './article-list.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class VideoListComponent implements OnInit {
+export class ArticleListComponent implements OnInit {
   private http = inject(HttpClient);
   private cdr = inject(ChangeDetectorRef);
   private modalSvc = inject(NzModalService);
 
   breadcrumbObj: BreadCrumb = new BreadCrumb({
-    heading: 'Video',
+    heading: 'Bai viet',
     listBreadcrumb: [
       {
-        title: 'CMS tuyen sinh',
-        link: UrlConstant.ROUTE.MANAGEMENT.CMS,
+        title: 'Danh mục',
+        link: UrlConstant.ROUTE.MANAGEMENT.DANH_MUC,
       },
     ],
   });
 
   searchValue = '';
-  videos: Video[] = [];
+  articles: Article[] = [];
   categories: Category[] = [];
-  formModel: VideoForm = this.createEmptyForm();
-  editingVideo: Video | null = null;
+  formModel: ArticleForm = this.createEmptyForm();
+  editingArticle: Article | null = null;
 
   ngOnInit(): void {
     this.loadCategories();
-    this.loadVideos();
+    this.loadArticles();
   }
 
   loadCategories(): void {
@@ -100,7 +111,7 @@ export class VideoListComponent implements OnInit {
     });
   }
 
-  loadVideos(isSearch = false): void {
+  loadArticles(isSearch = false): void {
     if (isSearch) {
       this.searchValue = this.searchValue.trim();
     }
@@ -113,34 +124,36 @@ export class VideoListComponent implements OnInit {
     if (this.searchValue) {
       params = params.set('keyword', this.searchValue);
     }
-    this.http.get<ApiResponse<Video[]>>('/rest/video', { params }).subscribe({
+    this.http.get<ApiResponse<Article[]>>('/rest/article', { params }).subscribe({
       next: (res) => {
-        this.videos = res.data ?? [];
+        this.articles = res.data ?? [];
         this.cdr.detectChanges();
       },
     });
   }
 
-  openModal(template: TemplateRef<unknown>, video?: Video): void {
-    if (video) {
-      this.editingVideo = video;
+  openModal(template: TemplateRef<unknown>, article?: Article): void {
+    if (article) {
+      this.editingArticle = article;
       this.formModel = {
-        title: video.title,
-        link: video.link,
-        priority: video.priority ?? 1,
-        status: video.status ?? 1,
-        categoryCode: video.category?.code ?? '',
+        code: article.code,
+        title: article.title,
+        description: article.description,
+        imageLink: article.imageLink,
+        categoryCode: article.category?.code ?? '',
+        status: article.status ?? 1,
+        priority: article.priority ?? 1,
       };
     } else {
-      this.editingVideo = null;
+      this.editingArticle = null;
       this.formModel = this.createEmptyForm();
     }
 
     this.modalSvc.create({
-      nzTitle: this.editingVideo ? 'Chinh sua video' : 'Tao video moi',
+      nzTitle: this.editingArticle ? 'Chinh sua bai viet' : 'Tao bai viet moi',
       nzContent: template,
       nzFooter: null,
-      nzWidth: 640,
+      nzWidth: 720,
       nzMaskClosable: false,
     });
   }
@@ -148,66 +161,94 @@ export class VideoListComponent implements OnInit {
   closeModal(reload = false): void {
     this.modalSvc.closeAll();
     if (reload) {
-      this.loadVideos();
+      this.loadArticles();
     }
   }
 
-  saveVideo(): void {
-    if (!this.formModel.title || !this.formModel.link) {
+  saveArticle(): void {
+    if (!this.formModel.title || !this.formModel.description) {
       return;
     }
 
-    const now = new Date().toISOString();
     const selectedCategory = this.categories.find((item) => item.code === this.formModel.categoryCode);
-    const basePayload: Video = {
+    const now = new Date().toISOString();
+    const basePayload: Article = {
+      code: this.formModel.code || this.generateCode(this.formModel.title),
       title: this.formModel.title,
-      link: this.formModel.link,
-      priority: this.formModel.priority,
+      description: this.formModel.description,
+      imageLink: this.formModel.imageLink || 'https://picsum.photos/seed/article-auto/1200/630',
       status: this.formModel.status,
+      priority: this.formModel.priority,
+      views: this.editingArticle?.views ?? 0,
       category: selectedCategory ? { code: selectedCategory.code, name: selectedCategory.name } : undefined,
     };
 
-    const request = this.editingVideo
-      ? this.http.put<ApiResponse<Video>>('/rest/video', {
-        ...this.editingVideo,
+    const request = this.editingArticle
+      ? this.http.put<ApiResponse<Article>>('/rest/article', {
+        ...this.editingArticle,
         ...basePayload,
         updatedDate: now,
       })
-      : this.http.post<ApiResponse<Video>>('/rest/video', {
+      : this.http.post<ApiResponse<Article>>('/rest/article', {
         ...basePayload,
         createdDate: now,
         updatedDate: now,
       });
 
     request.subscribe({
-      next: () => this.closeModal(true),
+      next: () => {
+        this.closeModal(true);
+      },
     });
   }
 
-  deleteVideo(video: Video): void {
-    if (!video.id) {
-      return;
-    }
+  deleteArticle(article: Article): void {
     this.modalSvc.confirm({
-      nzTitle: 'Xoa video?',
+      nzTitle: 'Xoa bai viet?',
       nzOkDanger: true,
       nzOkText: 'Xoa',
       nzCancelText: 'Huy',
       nzOnOk: () => {
-        this.http.delete(`/rest/video/${video.id}`).subscribe({
-          next: () => this.loadVideos(),
+        this.http.delete(`/rest/article/${article.code}`).subscribe({
+          next: () => this.loadArticles(),
         });
       },
     });
   }
 
-  private createEmptyForm(): VideoForm {
+  changeStatus(article: Article, isChecked: boolean): void {
+    const newStatus = isChecked ? 1 : 0;
+    const now = new Date().toISOString();
+    this.http.put<ApiResponse<Article>>('/rest/article', {
+      ...article,
+      status: newStatus,
+      updatedDate: now,
+    }).subscribe({
+      next: () => {
+        article.status = newStatus;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  private createEmptyForm(): ArticleForm {
     return {
+      code: '',
       title: '',
-      link: '',
-      priority: 1,
-      status: 1,
+      description: '',
+      imageLink: '',
       categoryCode: '',
+      status: 1,
+      priority: 1,
     };
+  }
+
+  private generateCode(title: string): string {
+    const slug = title
+      .toUpperCase()
+      .replace(/[^A-Z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')
+      .slice(0, 20);
+    return `TS-${slug}-${Date.now().toString().slice(-6)}`;
   }
 }

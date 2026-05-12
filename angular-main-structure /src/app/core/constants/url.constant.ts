@@ -38,16 +38,20 @@ export const UrlConstant = {
       ADMIN_PROFILE: '/mng/profile',
       DASHBOARD: '/mng/dashboard',
 
-      CMS: '/mng/cms',
-      CMS_ARTICLES: '/mng/cms/articles',
-      CMS_BANNERS: '/mng/cms/banners',
-      CMS_CATEGORIES: '/mng/cms/categories',
-      CMS_LINKS: '/mng/cms/links',
-      CMS_VIDEOS: '/mng/cms/videos',
-      CMS_CATALOGUES: '/mng/cms/catalogues',
+      ACADEMIC_RANKS: '/mng/academic-ranks/danh-sach',
 
-      CATEGORIES: '/mng/categories',
-      ACADEMIC_RANKS: '/mng/categories/academic-ranks',
+      DANH_MUC: '/mng/danh-muc',
+      ARTICLES: '/mng/danh-muc/articles',
+      CATEGORIES: '/mng/danh-muc/categories',
+      VIDEOS: '/mng/danh-muc/videos',
+      CATALOGUES: '/mng/danh-muc/catalogues',
+
+      CAU_HINH: '/mng/cau-hinh',
+      BANNERS: '/mng/cau-hinh/banners',
+      LINKS: '/mng/cau-hinh/links',
+
+      ACCOUNTS: '/mng/tai-khoan/quan-ly',
+
 
       SETTINGS: '/mng/settings',
       COMMON_SETTINGS: '/mng/settings/common',

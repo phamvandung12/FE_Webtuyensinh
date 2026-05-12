@@ -1,19 +1,20 @@
 import { SystemConstant } from '@constants/system.constant';
+import { UrlConstant } from '@constants/url.constant';
 import { ISiderMenu } from '@models/common/sider-menu.model';
 
 export const taiKhoanMngMenu: ISiderMenu[] = [
   {
     roles: [SystemConstant.MNG_ROLE.ADMIN],
-    icon: 'idcard', // If have child, this icon must using from zorro
+    icon: 'idcard',
     title: 'Tài khoản',
     routerLink: '',
     listChild: [
-      // {
-      //   icon: 'fa-solid fa-circle',
-      //   title: 'Tài khoản',
-      //   routerLink: UrlConstant.ROUTE.MANAGEMENT.TK_DANG_NHAP,
-      //   roles: []
-      // },
+      {
+        icon: 'team',
+        title: 'Quản lý tài khoản',
+        routerLink: UrlConstant.ROUTE.MANAGEMENT.ACCOUNTS,
+        roles: [SystemConstant.MNG_ROLE.ADMIN],
+      },
     ],
   },
 ];

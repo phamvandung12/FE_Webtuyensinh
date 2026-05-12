@@ -6,12 +6,9 @@ export const taiKhoanRoutes: Routes = [
     redirectTo: 'quan-ly',
     pathMatch: 'full',
   },
-  /*
   {
-    path: 'aaaaa',
-    title: `AAAA | ${SystemConstant.WEB_NAME}`,
-    loadComponent: () => import('./')
-      .then(m => m.ListHeDaoTaoComponent),
+    path: 'quan-ly',
+    loadComponent: () => import('./list-tai-khoan/list-tai-khoan.component')
+      .then(m => m.ListTaiKhoanComponent),
   },
-  */
 ];
