@@ -9,6 +9,72 @@
 </div>
 <hr>
 
+<div nz-row nzGutter="16" class="dashboard-cards">
+  <div nz-col nzSpan="6">
+    <a [routerLink]="UrlConstant.ROUTE.MANAGEMENT.ARTICLES" class="card">
+      <div class="card-icon"><i class="fa-solid fa-newspaper"></i></div>
+      <div class="card-body">
+        <div class="card-title">Bài viết</div>
+        <div class="card-value">{{ counts.articles }}</div>
+      </div>
+    </a>
+  </div>
+  <div nz-col nzSpan="6">
+    <a [routerLink]="UrlConstant.ROUTE.MANAGEMENT.DANH_MUC" class="card">
+      <div class="card-icon"><i class="fa-solid fa-folder"></i></div>
+      <div class="card-body">
+        <div class="card-title">Chuyên mục</div>
+        <div class="card-value">{{ counts.categories }}</div>
+      </div>
+    </a>
+  </div>
+  <div nz-col nzSpan="6">
+    <a [routerLink]="UrlConstant.ROUTE.MANAGEMENT.DANH_MUC" class="card">
+      <div class="card-icon"><i class="fa-solid fa-video"></i></div>
+      <div class="card-body">
+        <div class="card-title">Video</div>
+        <div class="card-value">{{ counts.videos }}</div>
+      </div>
+    </a>
+  </div>
+  <div nz-col nzSpan="6">
+    <a [routerLink]="UrlConstant.ROUTE.MANAGEMENT.DANH_MUC" class="card">
+      <div class="card-icon"><i class="fa-solid fa-list"></i></div>
+      <div class="card-body">
+        <div class="card-title">Catalogue</div>
+        <div class="card-value">{{ counts.catalogues }}</div>
+      </div>
+    </a>
+  </div>
+  <div nz-col nzSpan="6">
+    <a [routerLink]="UrlConstant.ROUTE.MANAGEMENT.CAU_HINH" class="card">
+      <div class="card-icon"><i class="fa-solid fa-image"></i></div>
+      <div class="card-body">
+        <div class="card-title">Banner</div>
+        <div class="card-value">{{ counts.banners }}</div>
+      </div>
+    </a>
+  </div>
+  <div nz-col nzSpan="6">
+    <a [routerLink]="UrlConstant.ROUTE.MANAGEMENT.CAU_HINH" class="card">
+      <div class="card-icon"><i class="fa-solid fa-link"></i></div>
+      <div class="card-body">
+        <div class="card-title">Links</div>
+        <div class="card-value">{{ counts.links }}</div>
+      </div>
+    </a>
+  </div>
+  <div nz-col nzSpan="6">
+    <a [routerLink]="UrlConstant.ROUTE.MANAGEMENT.ACCOUNTS" class="card">
+      <div class="card-icon"><i class="fa-solid fa-user"></i></div>
+      <div class="card-body">
+        <div class="card-title">Tài khoản</div>
+        <div class="card-value">{{ counts.accounts }}</div>
+      </div>
+    </a>
+  </div>
+</div>
+
 Upload single file:<br>
 
 <app-upload-file class="w-full" [subFolderOnServer]="'test-ma-duyet-de-tai'"

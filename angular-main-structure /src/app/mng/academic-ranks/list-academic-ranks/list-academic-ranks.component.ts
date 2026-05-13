@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, TemplateRef, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SystemConstant } from '@constants/system.constant';
-import { UrlConstant } from '@constants/url.constant';
 import langDataEn from '@languages/en.json';
 import langDataVi from '@languages/vi.json';
 import { ModalData } from '@models/common/modal-data.model';
@@ -55,12 +54,7 @@ export class ListAcademicRanksComponent implements OnInit {
 
   breadcrumbObj: BreadCrumb = new BreadCrumb({
     heading: this.langData.HOC_HAM,
-    listBreadcrumb: [
-      {
-        title: this.langData.DANH_MUC,
-        link: UrlConstant.ROUTE.MANAGEMENT.CATEGORIES,
-      },
-    ],
+    listBreadcrumb: [],
   });
 
   listAcademicRanks = new Paginate<IAcademicRanks>();

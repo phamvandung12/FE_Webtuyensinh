@@ -7,9 +7,11 @@ import { BreadCrumb } from '@widget/breadcrumb/breadcrumb.model';
 import { BreadcrumbComponent } from '@widget/breadcrumb/breadcumb.component';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzGridModule } from 'ng-zorro-antd/grid';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
 import { NzSelectModule } from 'ng-zorro-antd/select';
+import { NzSwitchModule } from 'ng-zorro-antd/switch';
 import { NzTableModule } from 'ng-zorro-antd/table';
 
 type ApiResponse<T> = {
@@ -19,25 +21,27 @@ type ApiResponse<T> = {
   errorCode?: string | null;
 };
 
-type Category = {
+type Banner = {
   id?: number;
-  code: string;
-  name: string;
-  selected: boolean;
+  title: string;
+  imageLink: string;
+  link: string;
+  priority: number;
   status: number;
   createdDate?: string;
   updatedDate?: string;
 };
 
-type CategoryForm = {
-  code: string;
-  name: string;
-  selected: number;
+type BannerForm = {
+  title: string;
+  imageLink: string;
+  link: string;
+  priority: number;
   status: number;
 };
 
 @Component({
-  selector: 'app-category-list',
+  selector: 'app-banner-list',
   imports: [
     CommonModule,
     FormsModule,
@@ -47,37 +51,39 @@ type CategoryForm = {
     NzButtonModule,
     NzModalModule,
     NzSelectModule,
+    NzSwitchModule,
+    NzIconModule,
     BreadcrumbComponent,
   ],
-  templateUrl: './category-list.component.html',
-  styleUrl: './category-list.component.css',
+  templateUrl: './banner-list.component.html',
+  styleUrl: './banner-list.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CategoryListComponent implements OnInit {
+export class BannerListComponent implements OnInit {
   private http = inject(HttpClient);
   private cdr = inject(ChangeDetectorRef);
   private modalSvc = inject(NzModalService);
 
   breadcrumbObj: BreadCrumb = new BreadCrumb({
-    heading: 'Chuyen muc',
+    heading: 'Banner',
     listBreadcrumb: [
       {
-        title: 'CMS tuyen sinh',
-        link: UrlConstant.ROUTE.MANAGEMENT.CMS,
+        title: 'Cấu hình',
+        link: UrlConstant.ROUTE.MANAGEMENT.CAU_HINH,
       },
     ],
   });
 
   searchValue = '';
-  categories: Category[] = [];
-  formModel: CategoryForm = this.createEmptyForm();
-  editingCategory: Category | null = null;
+  banners: Banner[] = [];
+  formModel: BannerForm = this.createEmptyForm();
+  editingBanner: Banner | null = null;
 
   ngOnInit(): void {
-    this.loadCategories();
+    this.loadBanners();
   }
 
-  loadCategories(isSearch = false): void {
+  loadBanners(isSearch = false): void {
     if (isSearch) {
       this.searchValue = this.searchValue.trim();
     }
@@ -90,33 +96,34 @@ export class CategoryListComponent implements OnInit {
     if (this.searchValue) {
       params = params.set('keyword', this.searchValue);
     }
-    this.http.get<ApiResponse<Category[]>>('/rest/category', { params }).subscribe({
+    this.http.get<ApiResponse<Banner[]>>('/rest/banner', { params }).subscribe({
       next: (res) => {
-        this.categories = res.data ?? [];
+        this.banners = res.data ?? [];
         this.cdr.detectChanges();
       },
     });
   }
 
-  openModal(template: TemplateRef<unknown>, category?: Category): void {
-    if (category) {
-      this.editingCategory = category;
+  openModal(template: TemplateRef<unknown>, banner?: Banner): void {
+    if (banner) {
+      this.editingBanner = banner;
       this.formModel = {
-        code: category.code,
-        name: category.name,
-        selected: category.selected ? 1 : 0,
-        status: category.status ?? 1,
+        title: banner.title,
+        imageLink: banner.imageLink,
+        link: banner.link,
+        priority: banner.priority ?? 1,
+        status: banner.status ?? 1,
       };
     } else {
-      this.editingCategory = null;
+      this.editingBanner = null;
       this.formModel = this.createEmptyForm();
     }
 
     this.modalSvc.create({
-      nzTitle: this.editingCategory ? 'Chinh sua chuyen muc' : 'Tao chuyen muc moi',
+      nzTitle: this.editingBanner ? 'Chỉnh sửa banner' : 'Tạo banner mới',
       nzContent: template,
       nzFooter: null,
-      nzWidth: 560,
+      nzWidth: 640,
       nzMaskClosable: false,
     });
   }
@@ -124,30 +131,31 @@ export class CategoryListComponent implements OnInit {
   closeModal(reload = false): void {
     this.modalSvc.closeAll();
     if (reload) {
-      this.loadCategories();
+      this.loadBanners();
     }
   }
 
-  saveCategory(): void {
-    if (!this.formModel.code || !this.formModel.name) {
+  saveBanner(): void {
+    if (!this.formModel.title || !this.formModel.imageLink) {
       return;
     }
 
     const now = new Date().toISOString();
-    const basePayload: Category = {
-      code: this.formModel.code,
-      name: this.formModel.name,
-      selected: this.formModel.selected === 1,
+    const basePayload: Banner = {
+      title: this.formModel.title,
+      imageLink: this.formModel.imageLink,
+      link: this.formModel.link || '#',
+      priority: this.formModel.priority,
       status: this.formModel.status,
     };
 
-    const request = this.editingCategory
-      ? this.http.put<ApiResponse<Category>>('/rest/category', {
-        ...this.editingCategory,
+    const request = this.editingBanner
+      ? this.http.put<ApiResponse<Banner>>('/rest/banner', {
+        ...this.editingBanner,
         ...basePayload,
         updatedDate: now,
       })
-      : this.http.post<ApiResponse<Category>>('/rest/category', {
+      : this.http.post<ApiResponse<Banner>>('/rest/banner', {
         ...basePayload,
         createdDate: now,
         updatedDate: now,
@@ -158,28 +166,44 @@ export class CategoryListComponent implements OnInit {
     });
   }
 
-  deleteCategory(category: Category): void {
-    if (!category.code) {
+  deleteBanner(banner: Banner): void {
+    if (!banner.id) {
       return;
     }
     this.modalSvc.confirm({
-      nzTitle: 'Xoa chuyen muc?',
+      nzTitle: 'Xoa banner?',
       nzOkDanger: true,
       nzOkText: 'Xoa',
       nzCancelText: 'Huy',
       nzOnOk: () => {
-        this.http.delete(`/rest/category/${category.code}`).subscribe({
-          next: () => this.loadCategories(),
+        this.http.delete(`/rest/banner/${banner.id}`).subscribe({
+          next: () => this.loadBanners(),
         });
       },
     });
   }
 
-  private createEmptyForm(): CategoryForm {
+  changeStatus(banner: Banner, isChecked: boolean): void {
+    const newStatus = isChecked ? 1 : 0;
+    const now = new Date().toISOString();
+    this.http.put<ApiResponse<Banner>>('/rest/banner', {
+      ...banner,
+      status: newStatus,
+      updatedDate: now,
+    }).subscribe({
+      next: () => {
+        banner.status = newStatus;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  private createEmptyForm(): BannerForm {
     return {
-      code: '',
-      name: '',
-      selected: 1,
+      title: '',
+      imageLink: '',
+      link: '',
+      priority: 1,
       status: 1,
     };
   }

@@ -4,47 +4,49 @@
     <span class="text-1xl font-bold uppercase">{{ breadcrumbObj.heading }}</span>
   </div>
   <div nz-col nzSpan="16" class="text-right">
-    <nz-input-search class="w-full max-w-[240px] mr-5x1" (nzSearch)="loadVideos(true)" nzAllowClear
+    <nz-input-search class="w-full max-w-[240px] mr-5x1" (nzSearch)="loadBanners(true)" nzAllowClear
       [nzEnterButton]="true">
-      <input type="text" nz-input placeholder="Tim video" [(ngModel)]="searchValue"
-        (keyup.enter)="loadVideos(true)" />
+      <input type="text" nz-input placeholder="Tim banner" [(ngModel)]="searchValue"
+        (keyup.enter)="loadBanners(true)" />
     </nz-input-search>
     <button nz-button class="nz-btn-green" (click)="openModal(formModal)">
-      <i class="fa-solid fa-plus mr-5x1"></i> Them moi
+      <i class="fa-solid fa-plus mr-5x1"></i> Thêm mới
     </button>
   </div>
 </div>
 <hr>
 
 <nz-table class="table-border table-cell-middle table-margin-bot" nzSize="middle"
-  nzShowPagination="false" [nzData]="videos" [nzScroll]="{x: '700px'}">
+  nzShowPagination="false" [nzData]="banners" [nzScroll]="{x: '700px'}">
   <thead>
     <tr>
       <th nzAlign="center" nzWidth="60px">#</th>
-      <th nzAlign="left" nzWidth="260px">Tieu de</th>
-      <th nzAlign="left" nzWidth="260px">Link</th>
-      <th nzAlign="center" nzWidth="120px">Chuyen muc</th>
-      <th nzAlign="center" nzWidth="90px">Trang thai</th>
+      <th nzAlign="left" nzWidth="220px">Tiêu đề</th>
+      <th nzAlign="center" nzWidth="180px">Hình ảnh</th>
+      <th nzAlign="center" nzWidth="160px">Link</th>
+      <th nzAlign="center" nzWidth="90px">Trạng thái</th>
       <th nzAlign="center" nzWidth="110px"><i class="fa-solid fa-cog"></i></th>
     </tr>
   </thead>
   <tbody>
-    @for (item of videos; track item.id; let i = $index) {
+    @for (item of banners; track item.id; let i = $index) {
     <tr>
       <td nzAlign="center">{{ i + 1 }}</td>
       <td nzAlign="left">{{ item.title }}</td>
-      <td nzAlign="left">{{ item.link }}</td>
-      <td nzAlign="center">{{ item.category?.name || 'Chua gan' }}</td>
       <td nzAlign="center">
-        <span class="status" [class.status-off]="item.status !== 1">{{ item.status === 1 ? 'ON' :
-          'OFF' }}</span>
+        <img class="thumb" [attr.src]="item.imageLink" [attr.alt]="item.title" />
+      </td>
+      <td nzAlign="center">{{ item.link }}</td>
+      <td nzAlign="center">
+        <nz-switch [ngModel]="item.status === 1" (ngModelChange)="changeStatus(item, $event)"
+          nzCheckedChildren="ON" nzUnCheckedChildren="OFF" />
       </td>
       <td nzAlign="center">
         <button nz-button nzType="primary" nzSize="small" (click)="openModal(formModal, item)">
           <i class="fa-solid fa-edit"></i>
         </button>
         <button nz-button nzType="default" nzSize="small" class="ml-5x1"
-          (click)="deleteVideo(item)">
+          (click)="deleteBanner(item)">
           <i class="fa-solid fa-trash"></i>
         </button>
       </td>
@@ -56,38 +58,34 @@
 <ng-template #formModal>
   <div class="form-grid">
     <label>
-      Tieu de
-      <input nz-input placeholder="Nhap tieu de" [(ngModel)]="formModel.title" name="title" />
+      Tiêu đề
+      <input nz-input placeholder="Nhập tiêu đề" [(ngModel)]="formModel.title" name="title" />
     </label>
     <label>
-      Link video
-      <input nz-input placeholder="https://youtu.be/..." [(ngModel)]="formModel.link" name="link" />
+      Link hình ảnh
+      <input nz-input placeholder="https://..." [(ngModel)]="formModel.imageLink"
+        name="imageLink" />
     </label>
     <label>
-      Chuyen muc
-      <nz-select nzPlaceHolder="Chon chuyen muc" [(ngModel)]="formModel.categoryCode"
-        name="category">
-        @for (cate of categories; track cate.code) {
-        <nz-option [nzLabel]="cate.name" [nzValue]="cate.code"></nz-option>
-        }
-      </nz-select>
+      Link điều hướng
+      <input nz-input placeholder="/duong-dan" [(ngModel)]="formModel.link" name="link" />
     </label>
     <div class="row-2">
       <label>
-        Trang thai
+        Trạng thái
         <nz-select [(ngModel)]="formModel.status" name="status">
           <nz-option [nzLabel]="'On'" [nzValue]="1"></nz-option>
           <nz-option [nzLabel]="'Off'" [nzValue]="0"></nz-option>
         </nz-select>
       </label>
       <label>
-        Do uu tien
+        Độ ưu tiên
         <input nz-input type="number" min="1" [(ngModel)]="formModel.priority" name="priority" />
       </label>
     </div>
   </div>
   <div class="modal-actions">
-    <button nz-button nzType="default" (click)="closeModal()">Huy</button>
-    <button nz-button nzType="primary" (click)="saveVideo()">Luu</button>
+    <button nz-button nzType="default" (click)="closeModal()">Huỷ</button>
+    <button nz-button nzType="primary" (click)="saveBanner()">Lưu</button>
   </div>
 </ng-template>

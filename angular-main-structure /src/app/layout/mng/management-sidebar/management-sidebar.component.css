@@ -42,5 +42,5 @@
   @apply text-black/70 hover:text-black !important;
 }
 ::ng-deep .ant-menu-submenu-title .ant-menu-submenu-arrow {
-  @apply right-2.5;
+  @apply right-8;
 }

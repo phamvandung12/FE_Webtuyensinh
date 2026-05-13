@@ -91,7 +91,10 @@
           <ul class="news-list-sub-items">
             @for (article of (articles | slice:1:6); track article.id) {
             <li class="news-item-sub-row">
-              <span class="date-badge-box">{{ article.createdDate | date:'dd-MM-yyyy' }}</span>
+              <span class="date-badge-box">
+                <i class="mdi mdi-calendar mr-5 date-badge-icon" aria-hidden="true"></i>
+                <span>{{ article.createdDate | date:'dd-MM-yyyy' }}</span>
+              </span>
               <a class="sub-article-link" href="#">{{ article.title }}</a>
               <span class="news-new-label">NEW</span>
             </li>

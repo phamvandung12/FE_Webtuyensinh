@@ -1,0 +1,35 @@
+.table-container {
+  overflow-x: auto;
+  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+}
+
+.modal-form {
+  padding: 20px;
+}
+
+.nz-btn-green {
+  background-color: #52c41a;
+  border-color: #52c41a;
+  color: white;
+}
+
+.nz-btn-green:hover {
+  background-color: #389e0d;
+  border-color: #389e0d;
+}
+
+:deep(.nz-table) {
+  font-size: 13px;
+}
+
+:deep(.ant-table-cell) {
+  padding: 12px !important;
+}
+
+code {
+  background-color: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+}

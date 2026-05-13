@@ -150,7 +150,7 @@ export class HomepageComponent {
       finalUrl = `https://www.youtube.com/embed/${match[1]}`;
     }
 
-    // Trả về định dạng SafeResourceUrl để Angular cho phép hiển thị iframe
+
     return this.sanitizer.bypassSecurityTrustResourceUrl(finalUrl);
   }
 

@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { CkeEditorComponent } from '@component-shared/cke-editor/cke-editor.component';
 import { UploadFileComponent } from '@component-shared/upload-file-id/upload-file.component';
 import { UrlConstant } from '@constants/url.constant';
@@ -12,6 +15,7 @@ import { BreadcrumbComponent } from '@widget/breadcrumb/breadcumb.component';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzGridModule } from 'ng-zorro-antd/grid';
 import { NzModalModule } from 'ng-zorro-antd/modal';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard',
@@ -19,6 +23,7 @@ import { NzModalModule } from 'ng-zorro-antd/modal';
   styleUrl: './dashboard.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    CommonModule,
     NzGridModule,
     NzModalModule,
     NzButtonModule,
@@ -26,12 +31,16 @@ import { NzModalModule } from 'ng-zorro-antd/modal';
     BreadcrumbComponent,
     UploadFileComponent,
     CkeEditorComponent,
+    RouterLink,
   ],
 })
 export class DashboardComponent implements OnInit {
   private fbd = inject(FormBuilder);
   private fileSvc = inject(FileService);
   latexSvc = inject(LatexService);
+  private http = inject(HttpClient);
+  private cdr = inject(ChangeDetectorRef);
+  readonly UrlConstant = UrlConstant;
 
   // Ngon ngu hien thi //////////
   langData: Record<string, string> = (localStorage.getItem('language') === 'en' ? langDataEn : langDataVi).MNG.DASHBOARD;
@@ -56,6 +65,16 @@ export class DashboardComponent implements OnInit {
   // End Upload file //////////////////////////////////////
 
   exampleForm!: FormGroup;
+
+  counts: Record<string, number> = {
+    articles: 0,
+    categories: 0,
+    videos: 0,
+    catalogues: 0,
+    banners: 0,
+    links: 0,
+    accounts: 0,
+  };
 
   constructor() {
     this.latexSvc.loadScript();
@@ -85,6 +104,8 @@ export class DashboardComponent implements OnInit {
       fieldMultiFile: [['1', '2'], [Validators.required]],
       dataCke: [''],
     });
+
+    this.loadCounts();
   }
 
   viewFormValue() {
@@ -94,6 +115,41 @@ export class DashboardComponent implements OnInit {
   patchFormValue() {
     this.exampleForm.patchValue({
       dataCke: 'New CKEditor data',
+    });
+  }
+
+  private countFromResponse(res: any): number {
+    if (!res) return 0;
+    if (Array.isArray(res)) return res.length;
+    if (res.data && Array.isArray(res.data)) return res.data.length;
+    return 0;
+  }
+
+  private loadCounts(): void {
+    const calls = {
+      articles: this.http.get('/rest/article'),
+      categories: this.http.get('/rest/category'),
+      videos: this.http.get('/rest/video'),
+      catalogues: this.http.get('/rest/catalogue'),
+      banners: this.http.get('/rest/banner'),
+      links: this.http.get('/rest/link'),
+      accounts: this.http.get('/rest/account'),
+    } as const;
+
+    forkJoin(calls).subscribe({
+      next: (res) => {
+        this.counts.articles = this.countFromResponse(res.articles);
+        this.counts.categories = this.countFromResponse(res.categories);
+        this.counts.videos = this.countFromResponse(res.videos);
+        this.counts.catalogues = this.countFromResponse(res.catalogues);
+        this.counts.banners = this.countFromResponse(res.banners);
+        this.counts.links = this.countFromResponse(res.links);
+        this.counts.accounts = this.countFromResponse(res.accounts);
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        // ignore errors on dashboard counts
+      },
     });
   }
 }
